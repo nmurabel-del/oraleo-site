@@ -1,0 +1,99 @@
+/* Site public d'Oraléo : accueil, confidentialité, conditions. Couleurs de l'application. */
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito-400.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito-700.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito-900.ttf") format("truetype"); font-weight: 900; font-display: swap; }
+
+:root {
+  --navy: #111946;
+  --blue: #2AA9FD;
+  --blue-dark: #0A74C2;
+  --surface2: #E6F2FC;
+  --line: #D9ECFB;
+  --muted: #5F6E94;
+  --success: #2BB673;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--navy);
+  background: #F6FAFE;
+  line-height: 1.6;
+  font-size: 17px;
+}
+a { color: var(--blue-dark); font-weight: 700; }
+a:hover { color: var(--navy); }
+
+.top {
+  background: var(--navy);
+  color: #fff;
+}
+.top .bar {
+  max-width: 980px; margin: 0 auto; padding: 16px 22px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 900; font-size: 22px; }
+.brand img { width: 36px; height: 36px; border-radius: 9px; }
+.top nav { display: flex; gap: 18px; flex-wrap: wrap; }
+.top nav a { color: #CFE9FF; font-weight: 700; text-decoration: none; font-size: 15px; }
+.top nav a:hover, .top nav a[aria-current="page"] { color: #fff; text-decoration: underline; }
+
+.hero {
+  background: linear-gradient(160deg, var(--navy) 0%, #13306F 60%, var(--blue-dark) 100%);
+  color: #fff;
+  padding: 56px 22px 64px;
+}
+.hero .inner { max-width: 980px; margin: 0 auto; }
+.hero h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; margin: 0 0 16px; font-weight: 900; }
+.hero p { font-size: 19px; color: #DCEEFF; max-width: 640px; margin: 0 0 26px; }
+.badge {
+  display: inline-block; background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.25);
+  padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; margin-bottom: 18px;
+}
+
+main { max-width: 980px; margin: 0 auto; padding: 36px 22px 56px; }
+.doc { max-width: 780px; }
+h2 { font-size: 26px; font-weight: 900; margin: 42px 0 12px; line-height: 1.25; }
+h3 { font-size: 19px; font-weight: 900; margin: 26px 0 8px; }
+.doc h2 { font-size: 22px; border-top: 1px solid var(--line); padding-top: 26px; }
+.lead { font-size: 18px; color: var(--muted); }
+.updated { color: var(--muted); font-size: 15px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 18px; }
+.card {
+  background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 20px;
+}
+.card h3 { margin-top: 0; }
+.card p { margin: 0; color: var(--muted); }
+.tag { display: inline-block; font-size: 13px; font-weight: 900; color: var(--blue-dark); background: var(--surface2);
+  padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; margin: 14px 0; font-size: 15.5px; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--surface2); font-weight: 900; }
+tr:last-child td { border-bottom: none; }
+
+.note {
+  background: #fff; border-left: 4px solid var(--blue); border-radius: 10px; padding: 14px 18px; margin: 16px 0;
+}
+.toc { background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 16px 22px; margin: 22px 0; }
+.toc ol { margin: 6px 0 0; padding-left: 22px; }
+.toc a { font-weight: 700; text-decoration: none; }
+
+.cta { display: inline-block; background: #fff; color: var(--navy); text-decoration: none; padding: 13px 22px;
+  border-radius: 14px; font-weight: 900; }
+.cta.secondary { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.5); margin-left: 8px; }
+
+footer { background: var(--navy); color: #B9C8E8; font-size: 15px; }
+footer .inner { max-width: 980px; margin: 0 auto; padding: 26px 22px; display: flex; gap: 18px; flex-wrap: wrap; justify-content: space-between; }
+footer a { color: #fff; }
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .cta.secondary { margin: 10px 0 0; }
+  th, td { padding: 8px 8px; }
+  table { font-size: 14px; display: block; overflow-x: auto; max-width: 100%; }
+  td, th { overflow-wrap: anywhere; hyphens: auto; }
+}
