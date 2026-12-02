@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oraléo Premium</title>
+  <meta name="description" content="Oraléo Premium : jusqu'à 39 séances par jour, Conférence et Jury chaque jour, coach complet sans vidéo. 7 jours d'essai gratuit, puis 7,99 $ par mois ou 59,99 $ par an.">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+    .plan { position: relative; display: block; background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 18px 20px; cursor: pointer; }
+    .plan input { position: absolute; opacity: 0; pointer-events: none; }
+    .plan:has(input:checked) { border-color: var(--blue-dark); background: #F1F8FF; }
+    .plan:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+    .plan .name { font-weight: 900; color: var(--muted); font-size: 15px; }
+    .plan .price { font-size: 30px; font-weight: 900; line-height: 1.2; }
+    .plan .per { color: var(--muted); font-size: 15px; font-weight: 700; }
+    .plan .hint { color: var(--blue-dark); font-weight: 900; font-size: 14px; margin-top: 6px; }
+    .checkout { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 22px; margin: 22px 0; }
+    .checkout label.field { display: block; font-weight: 900; margin-bottom: 6px; }
+    .checkout input[type=email] { width: 100%; font: inherit; padding: 13px 14px; border: 1.5px solid var(--line); border-radius: 12px; color: var(--navy); }
+    .checkout input[type=email]:focus { outline: none; border-color: var(--blue-dark); }
+    .checkout .help { color: var(--muted); font-size: 14.5px; margin: 6px 0 16px; }
+    button.pay { width: 100%; font: inherit; font-weight: 900; font-size: 17px; color: #fff; background: var(--blue-dark); border: 0; border-radius: 14px; padding: 15px 18px; cursor: pointer; }
+    button.pay:disabled { opacity: .6; cursor: default; }
+    .status { margin-top: 14px; font-weight: 700; }
+    .status.ok { color: var(--success); }
+    .status.info { color: var(--navy); }
+    .status.err { color: #C62828; }
+    .steps { counter-reset: s; list-style: none; padding: 0; margin: 14px 0; }
+    .steps li { counter-increment: s; position: relative; padding-left: 44px; margin: 12px 0; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--surface2); color: var(--blue-dark); font-weight: 900; display: grid; place-items: center; }
+    .fine { color: var(--muted); font-size: 14.5px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="bar">
+      <a class="brand" href="index.html"><img src="logo.png" alt="">Oraléo</a>
+      <nav aria-label="Pages du site">
+        <a href="index.html">Accueil</a>
+        <a href="premium.html" aria-current="page">Premium</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="conditions.html">Conditions d'utilisation</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="inner">
+      <span class="badge">7 jours d'essai gratuit</span>
+      <h1>Oraléo Premium</h1>
+      <p>Entraînez-vous autant que vous le voulez : jusqu'à 39 séances par jour, la Conférence et le Jury chaque jour,
+        et l'analyse complète du coach à chaque séance, sans jamais regarder de vidéo.</p>
+    </div>
+  </section>
+
+  <main>
+    <div class="grid">
+      <div class="card"><span class="tag">Chaque jour</span><h3>Jusqu'à 39 séances</h3>
+        <p>15 lectures, 8 pratiques, 10 rafales de mots, 3 conférences et 3 jurys, à l'heure que vous voulez.</p></div>
+      <div class="card"><span class="tag">Jury complet</span><h3>3, 5 ou 8 questions</h3>
+        <p>Entretien, soutenance, investisseurs, négociation : préparez-vous dans les conditions du jour J.</p></div>
+      <div class="card"><span class="tag">Coach</span><h3>L'analyse complète, toujours</h3>
+        <p>Relevé mot à mot, erreurs, intonation et conseils détaillés, avec la meilleure transcription.</p></div>
+      <div class="card"><span class="tag">Série</span><h3>Votre série protégée</h3>
+        <p>Deux gels par semaine, et une série cassée se sauve d'un geste.</p></div>
+    </div>
+
+    <h2 id="abonnement">Choisissez votre formule</h2>
+    <form id="form" class="checkout" novalidate>
+      <div class="plans" role="radiogroup" aria-label="Formule">
+        <label class="plan">
+          <input type="radio" name="plan" value="yearly" checked>
+          <div class="name">Annuel</div>
+          <div class="price">59,99 $</div>
+          <div class="per">par an</div>
+          <div class="hint">Soit 5 $ par mois</div>
+        </label>
+        <label class="plan">
+          <input type="radio" name="plan" value="monthly">
+          <div class="name">Mensuel</div>
+          <div class="price">7,99 $</div>
+          <div class="per">par mois</div>
+          <div class="hint">Sans engagement</div>
+        </label>
+      </div>
+      <p class="fine">Prix hors taxes éventuelles : la TVA de votre pays est ajoutée et affichée avant le paiement.</p>
+
+      <label class="field" for="email">Adresse e-mail de votre compte Oraléo</label>
+      <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr" required>
+      <p class="help">Utilisez exactement l'adresse de votre compte dans l'application : c'est elle qui active Premium.
+        Pas encore de compte ? Créez-le gratuitement dans l'application (Profil, puis « Créer un compte »).</p>
+
+      <button id="pay" class="pay" type="submit">Continuer</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <h2>Comment ça marche</h2>
+    <ol class="steps">
+      <li>Choisissez votre formule et indiquez l'adresse e-mail de votre compte Oraléo.</li>
+      <li>Réglez en toute sécurité avec Paddle, notre revendeur officiel : carte bancaire, Apple Pay, Google Pay ou PayPal selon votre pays.</li>
+      <li>Ouvrez Oraléo : Premium s'active tout seul en quelques secondes (Profil, Premium, « J'ai pris Premium : vérifier »).</li>
+    </ol>
+
+    <h2>Essai gratuit de 7 jours</h2>
+    <p>L'essai est offert une seule fois par adresse e-mail. Une carte bancaire est demandée pour le commencer, mais
+      <strong>rien n'est débité pendant 7 jours</strong>. Sans résiliation avant la fin de l'essai, l'abonnement démarre
+      au tarif choisi, puis se renouvelle automatiquement chaque mois ou chaque année. Si un paiement échoue, Premium s'arrête.</p>
+
+    <h2>Résilier, se faire rembourser</h2>
+    <p>Vous pouvez résilier à tout moment depuis le lien présent dans chaque e-mail de reçu de Paddle : Premium reste
+      actif jusqu'à la fin de la période déjà payée. Vous pouvez demander un remboursement dans les 14 jours qui suivent
+      un paiement, auprès de Paddle ou en nous écrivant à <a href="mailto:nmurabel@gmail.com">nmurabel@gmail.com</a>.
+      Le détail est dans nos <a href="conditions.html">conditions d'utilisation</a>.</p>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <span>© 2026 Oraléo</span>
+      <span><a href="index.html">Accueil</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="conditions.html">Conditions d'utilisation</a> · <a href="mailto:nmurabel@gmail.com">Contact</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // Paiement Paddle (Paddle.js v2, fenêtre par-dessus la page). Les identifiants publics et les prix
+    // viennent de notre serveur ; sans Paddle configuré, la page indique que le paiement ouvre bientôt.
+    const BILLING = 'https://dzrragrantxagphdfrwq.supabase.co/functions/v1/billing';
+    const form = document.getElementById('form');
+    const email = document.getElementById('email');
+    const pay = document.getElementById('pay');
+    const status = document.getElementById('status');
+    let paddleReady = null;
+
+    const show = (text, kind) => { status.textContent = text; status.className = 'status ' + (kind || 'info'); };
+
+    function loadPaddle(config) {
+      if (paddleReady) return paddleReady;
+      paddleReady = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
+        s.onload = () => {
+          if (config.environment === 'sandbox') Paddle.Environment.set('sandbox');
+          Paddle.Initialize({
+            token: config.clientToken,
+            eventCallback: (e) => {
+              if (e.name === 'checkout.completed') {
+                show('C\'est fait. Ouvrez Oraléo : Premium s\'active tout seul dans quelques secondes. Un reçu vous est envoyé par e-mail.', 'ok');
+              }
+            },
+          });
+          resolve();
+        };
+        s.onerror = () => { paddleReady = null; reject(new Error('paddle')); };
+        document.head.appendChild(s);
+      });
+      return paddleReady;
+    }
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const mail = email.value.trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) {
+        show('Saisissez l\'adresse e-mail de votre compte Oraléo.', 'err');
+        email.focus();
+        return;
+      }
+      pay.disabled = true;
+      show('Un instant…');
+      try {
+        const res = await fetch(BILLING, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ email: mail }),
+        });
+        const config = await res.json();
+        if (!config.enabled) {
+          show('Le paiement ouvre très bientôt. Revenez dans quelques jours : votre essai gratuit de 7 jours vous attend.', 'info');
+          return;
+        }
+        await loadPaddle(config);
+        const plan = form.querySelector('input[name=plan]:checked').value;
+        show(config.trial
+          ? 'Essai gratuit de 7 jours : rien n\'est débité aujourd\'hui.'
+          : 'Votre essai gratuit a déjà été utilisé avec cette adresse : l\'abonnement démarre aujourd\'hui.', 'info');
+        Paddle.Checkout.open({
+          items: [{ priceId: config.prices[plan], quantity: 1 }],
+          customer: { email: mail },
+          customData: { email: mail },
+          settings: { displayMode: 'overlay', locale: 'fr', theme: 'light' },
+        });
+      } catch (e) {
+        show('Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.', 'err');
+      } finally {
+        pay.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
